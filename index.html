@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Someone Very Special ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+color:white;
+background:
+radial-gradient(circle at top,#6b2c5c,#090014 70%);
+}
+
+
+/* Loading */
+
+#loading{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#160016,#681d4d);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:1000;
+animation:loadingHide 4s forwards;
+}
+
+#loading h1{
+text-align:center;
+font-size:28px;
+animation:pulse 2s infinite;
+}
+
+@keyframes loadingHide{
+0%,80%{opacity:1}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.1);
+}
+}
+
+
+/* Moon */
+
+.moon{
+position:fixed;
+right:40px;
+top:40px;
+width:120px;
+height:120px;
+background:#fff3c4;
+border-radius:50%;
+box-shadow:0 0 70px #ffe7a0;
+}
+
+.moon:after{
+content:"";
+position:absolute;
+right:25px;
+top:20px;
+width:100px;
+height:100px;
+background:#120018;
+border-radius:50%;
+}
+
+
+/* Pages */
+
+.page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.hidden{
+display:none!important;
+}
+
+
+/* Glass */
+
+.card{
+
+width:min(90%,600px);
+
+padding:35px;
+
+text-align:center;
+
+background:
+rgba(255,255,255,.12);
+
+backdrop-filter:blur(20px);
+
+border:
+1px solid rgba(255,255,255,.25);
+
+border-radius:30px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.5);
+
+animation:float 5s infinite alternate;
+
+}
+
+@keyframes float{
+to{
+transform:translateY(-15px);
+}
+}
+
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+}
+
+
+/* Buttons */
+
+button{
+
+padding:15px 30px;
+
+margin:15px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:17px;
+
+color:white;
+
+cursor:pointer;
+
+background:
+linear-gradient(45deg,#ff4f91,#ffb0d0);
+
+box-shadow:
+0 0 25px pink;
+
+transition:.4s;
+
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+
+
+/* Envelope */
+
+.envelope{
+
+width:260px;
+height:170px;
+
+background:#ff83ae;
+
+border-radius:15px;
+
+position:relative;
+
+cursor:pointer;
+
+box-shadow:
+0 20px 50px black;
+
+animation:beat 2s infinite;
+
+}
+
+@keyframes beat{
+
+50%{
+transform:scale(1.08);
+}
+
+}
+
+
+.flap{
+
+position:absolute;
+
+border-left:130px solid transparent;
+border-right:130px solid transparent;
+border-top:90px solid #ffc2d9;
+
+}
+
+
+.letterIcon{
+
+position:absolute;
+
+left:70px;
+top:45px;
+
+height:90px;
+width:120px;
+
+background:white;
+
+color:#ff4f91;
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+border-radius:10px;
+
+font-size:40px;
+
+}
+
+
+
+/* Memory */
+
+.memoryBox{
+
+width:300px;
+height:380px;
+
+border-radius:30px;
+
+background:
+linear-gradient(135deg,#ff9acb,#ffe1ee);
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+font-size:90px;
+
+box-shadow:
+0 0 60px pink;
+
+animation:zoom 8s infinite alternate;
+
+}
+
+
+@keyframes zoom{
+
+to{
+transform:scale(1.08);
+}
+
+}
+
+
+/* Petals */
+
+.petal{
+
+position:fixed;
+
+top:-30px;
+
+font-size:25px;
+
+animation:fall linear infinite;
+
+}
+
+@keyframes fall{
+
+to{
+transform:
+translateY(110vh)
+rotate(360deg);
+}
+
+}
+
+
+/* Fireflies */
+
+.firefly{
+
+position:fixed;
+
+height:6px;
+width:6px;
+
+background:#fff7a8;
+
+border-radius:50%;
+
+box-shadow:
+0 0 20px yellow;
+
+animation:fly 6s infinite alternate;
+
+}
+
+@keyframes fly{
+
+to{
+transform:translate(100px,-80px);
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div id="loading">
+<h1>For Someone Very Special ❤️</h1>
+</div>
+
+<div class="moon"></div>
+
+
+<div id="app">
+
+
+<section class="page" id="welcome">
+
+<div class="card">
+
+<h1>
+Some words are too heavy to say face to face...
+</h1>
+
+<p>
+So I made this hoping you'll read till the end.
+</p>
+
+<button onclick="showEnvelope()">
+Open My Heart 💌
+</button>
+
+</div>
+
+</section>
+<section class="page hidden" id="envelopePage">
+
+<div>
+
+<div class="envelope" onclick="showLetter()">
+
+<div class="flap"></div>
+
+<div class="letterIcon">
+💌
+</div>
+
+</div>
+
+<p style="text-align:center;margin-top:25px;">
+Tap the envelope ❤️
+</p>
+
+</div>
+
+</section>
+
+
+
+<section class="page hidden" id="letterPage">
+
+<div class="card">
+
+<h1>
+My Letter ❤️
+</h1>
+
+<p id="letter"></p>
+
+</div>
+
+</section>
+
+
+
+
+<section class="page hidden" id="memoryPage">
+
+<div>
+
+<div class="memoryBox">
+❤️🌸
+</div>
+
+<h1 style="text-align:center;margin-top:25px;">
+Our Memory 🌸
+</h1>
+
+</div>
+
+</section>
+
+
+
+
+<section class="page hidden" id="finalPage">
+
+<div class="card">
+
+<h1>
+Ek Aakhri Baar Hamare Liye Please 🥺
+</h1>
+
+
+<button onclick="accepted()">
+❤️ Maaf Kiya
+</button>
+
+
+<button onclick="waiting()">
+💔 Abhi Nahi
+</button>
+
+
+<p id="result"></p>
+
+
+</div>
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+
+const message = `Please vby maine jo bhi kiya kisi galat intention se nahi kiya tha, mai teko dukh nhi pahuchana chahta tha😔 itni badi saza mat de mai ni jee paunga ❤️🩹
+
+Please maaf kar de mai kabhi ni karunga waisa agar teko pasand nahi hai to, I'm sorry ekdam imandari se nahi hoga ab 😔
+
+Agar mere se galti hui hai to use tu thik kar de na aise ni kar🥺 Agar koi kami hai to use tu puri kar de but aise ni 🥺 mai jo hu tera hi hu kaha jaunga aur ab😔
+
+— Pranu ❤️`;
+
+
+
+function hidePages(){
+
+document.querySelectorAll(".page")
+.forEach(
+page=>page.classList.add("hidden")
+);
+
+}
+
+
+
+function showEnvelope(){
+
+hidePages();
+
+document
+.getElementById("envelopePage")
+.classList.remove("hidden");
+
+}
+
+
+
+
+function showLetter(){
+
+hidePages();
+
+document
+.getElementById("letterPage")
+.classList.remove("hidden");
+
+
+typeText();
+
+}
+
+
+
+
+function typeText(){
+
+let i=0;
+
+let box=document.getElementById("letter");
+
+box.innerHTML="";
+
+
+function run(){
+
+if(i<message.length){
+
+box.innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(run,45);
+
+}
+
+else{
+
+setTimeout(()=>{
+
+hidePages();
+
+document
+.getElementById("memoryPage")
+.classList.remove("hidden");
+
+
+setTimeout(()=>{
+
+hidePages();
+
+document
+.getElementById("finalPage")
+.classList.remove("hidden");
+
+
+},6000);
+
+
+},3000);
+
+
+}
+
+}
+
+
+run();
+
+}
+
+
+
+
+function accepted(){
+
+document.getElementById("result").innerHTML=
+"Thank you Vby ❤️";
+
+
+heartExplosion();
+
+confetti();
+
+}
+
+
+
+function waiting(){
+
+document.getElementById("result").innerHTML=
+"Mai intezaar karunga. Apna khayal rakhna. ❤️";
+
+}
+
+
+
+
+function heartExplosion(){
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+
+h.style.position="fixed";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.bottom="0";
+
+h.style.fontSize=
+20+Math.random()*35+"px";
+
+h.style.animation=
+"rise 4s linear";
+
+
+document.body.appendChild(h);
+
+
+setTimeout(()=>{
+h.remove();
+},4000);
+
+}
+
+}
+
+
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+
+c.style.width="10px";
+
+c.style.height="10px";
+
+c.style.background=
+`hsl(${Math.random()*360},100%,70%)`;
+
+c.style.left=
+Math.random()*100+"%";
+
+c.style.top="0";
+
+c.style.animation=
+"fall 3s linear";
+
+
+document.body.appendChild(c);
+
+
+setTimeout(()=>{
+c.remove();
+},3000);
+
+
+}
+
+}
+
+
+
+
+function createPetals(){
+
+for(let i=0;i<40;i++){
+
+let p=document.createElement("div");
+
+p.className="petal";
+
+p.innerHTML="🌸";
+
+p.style.left=
+Math.random()*100+"%";
+
+p.style.animationDuration=
+3+Math.random()*5+"s";
+
+
+document.body.appendChild(p);
+
+}
+
+}
+
+
+
+function createFireflies(){
+
+for(let i=0;i<30;i++){
+
+let f=document.createElement("div");
+
+f.className="firefly";
+
+f.style.left=
+Math.random()*100+"%";
+
+f.style.top=
+Math.random()*100+"%";
+
+
+document.body.appendChild(f);
+
+}
+
+}
+
+
+
+createPetals();
+
+createFireflies();
+
+
+
+</script>
+<style>
+
+/* Shooting stars */
+
+.star{
+
+position:fixed;
+
+width:3px;
+
+height:90px;
+
+background:
+linear-gradient(white,transparent);
+
+transform:rotate(-45deg);
+
+animation:shoot 3s linear infinite;
+
+}
+
+
+@keyframes shoot{
+
+from{
+
+transform:
+translate(0,0)
+rotate(-45deg);
+
+opacity:1;
+
+}
+
+to{
+
+transform:
+translate(-300px,300px)
+rotate(-45deg);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* Floating hearts */
+
+@keyframes rise{
+
+from{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+to{
+
+transform:translateY(-100vh);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* Final glow */
+
+#finalPage .card{
+
+animation:glow 3s infinite alternate;
+
+}
+
+
+@keyframes glow{
+
+from{
+
+box-shadow:
+0 0 20px pink;
+
+}
+
+to{
+
+box-shadow:
+0 0 70px #ff4f91;
+
+}
+
+}
+
+
+
+</style>
+
+
+
+<script>
+
+
+/* Shooting stars */
+
+function shootingStars(){
+
+for(let i=0;i<15;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+
+s.style.right=
+Math.random()*100+"%";
+
+
+s.style.top=
+Math.random()*40+"%";
+
+
+s.style.animationDelay=
+Math.random()*5+"s";
+
+
+document.body.appendChild(s);
+
+}
+
+}
+
+
+shootingStars();
+
+
+
+
+</script>
+
+
+
+<!-- Music Button -->
+
+<a href="https://www.youtube.com/results?search_query=Humdard+official+song"
+target="_blank"
+style="
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+z-index:50;
+text-decoration:none;
+">
+
+<button>
+🎵 Play Humdard
+</button>
+
+</a>
+
+
+
+</body>
+
+</html>
+
